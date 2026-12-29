@@ -3,9 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JheisonMB"><img src="https://img.shields.io/badge/GitHub-@JheisonMB-2b3332?style=flat-square&labelColor=1a1f1e&logo=github&logoColor=ecebe4" alt="GitHub"/></a>
   <a href="mailto:jheison.mb@gmail.com"><img src="https://img.shields.io/badge/Email-jheison.mb%40gmail.com-2b3332?style=flat-square&labelColor=1a1f1e&logo=gmail&logoColor=ecebe4" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/jheison-martinez-bolivar/"><img src="https://img.shields.io/badge/LinkedIn-Jheison_Martinez_Bolivar-2b3332?style=flat-square&labelColor=1a1f1e&logo=linkedin&logoColor=ecebe4" alt="LinkedIn"/></a>
+  <a href="https://www.linkedin.com/in/jheison-martinez-bolivar/"><img src="https://img.shields.io/badge/LinkedIn-Jheison_Martinez_Bolivar-2b3332?style=flat-square&labelColor=1a1f1e&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2VjZWJlNCIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B" alt="LinkedIn"/></a>
   <a href="https://github.com/UniverLab"><img src="https://img.shields.io/badge/Org-UniverLab-2b3332?style=flat-square&labelColor=1a1f1e&logo=github&logoColor=ecebe4" alt="UniverLab"/></a>
   <a href="https://univerlab.org"><img src="https://img.shields.io/badge/Web-univerlab.org-2b3332?style=flat-square&labelColor=1a1f1e&logo=googlechrome&logoColor=ecebe4" alt="UniverLab.org"/></a>
   <a href="https://orcid.org/0009-0007-3668-102X"><img src="https://img.shields.io/badge/ORCID-0009--0007--3668--102X-2b3332?style=flat-square&labelColor=1a1f1e&logo=orcid&logoColor=ecebe4" alt="ORCID"/></a>
@@ -28,19 +27,29 @@ focus:
   - Rust CLI architecture
   - AI/ML systems in production
   - Open-source ecosystem design
-currently_building:
-  - canopy        # agentic runtime: graphs, shared memory, scheduling
-  - texforge      # reproducible LaTeX to PDF
-  - gitkit        # git hooks and repository rules
-  - ghscaff       # GitHub repositories with the lab's rules
-  - demostage     # reproducible demos
-  - quorum        # models that deliberate and vote
-  - astro-denoise # master's thesis: denoising Rubin DC2 images
 education:
   - MSc in Artificial Intelligence, Universidad de La Salle (2026-2027)
   - Specialist in Software Development, UNIMINUTO (2023-2024)
   - Electronic Engineering, CUN (2017-2022)
 ```
+
+---
+
+## ⚙️ The Workshop
+
+The open-source tools I build at [UniverLab](https://univerlab.org). Each machine opens its page.
+
+<p align="center">
+  <a href="https://univerlab.org/canopy/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/canopy.svg" width="828" alt="Canopy: an open-source graph engine for AI coding agents"/></a>
+</p>
+<p align="center">
+  <a href="https://univerlab.org/facetmedia/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/facetmedia.svg" width="408" alt="facetMedia: voice, image, video and CAD for agents"/></a>
+  <a href="https://univerlab.org/letria/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/letria.svg" width="408" alt="Letria: LaTeX to PDF with a single binary"/></a>
+  <a href="https://univerlab.org/gitkit/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/gitkit.svg" width="408" alt="gitkit: git hooks and rules in one guided setup"/></a>
+  <a href="https://univerlab.org/ghscaff/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/ghscaff.svg" width="408" alt="ghScaff: GitHub repositories that start with their rules on"/></a>
+  <a href="https://univerlab.org/demostage/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/demostage.svg" width="408" alt="DemoStage: terminal demos written as a file"/></a>
+  <a href="https://univerlab.org/quorum/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/quorum.svg" width="408" alt="Quorum: planning poker, peer to peer"/></a>
+</p>
 
 ---
 
@@ -55,18 +64,7 @@ education:
 ## 🧰 Tools and Tech
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" width="38" alt="Rust"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="38" alt="Java"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="38" alt="Python"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" width="38" alt="Angular"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="38" alt="JavaScript"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="38" alt="Docker"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" width="38" alt="Terraform"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="38" alt="AWS"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" width="38" alt="TensorFlow"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" width="38" alt="PyTorch"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="38" alt="PostgreSQL"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="38" alt="MongoDB"/>
+  <img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/stack.svg" alt="Rust, Java, Python, TypeScript, Angular, Docker, Terraform, AWS, Cloudflare, PyTorch, PostgreSQL and MongoDB"/>
 </p>
 
 ---

@@ -11,6 +11,8 @@
 //   node build-profile.mjs history <outdir>  → <outdir>/github-history.svg
 //                                              (needs GITHUB_TOKEN; built daily by
 //                                              .github/workflows/profile-cards.yml)
+//   node build-profile.mjs tools             → ../assets/tools/<name>.svg (static, committed)
+//   node build-profile.mjs stack             → ../assets/stack.svg (static, committed)
 
 import opentype from 'opentype.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -370,6 +372,76 @@ function buildHistory(data) {
 `;
 }
 
+// ── Tool plates ─────────────────────────────────────────────────────────────
+// One card per tool, so each links to its own page. The engravings are the
+// night plates of univerlab.org, reduced. Cards are drawn at display size:
+// GitHub lays two per row on a desktop and one per row on a phone.
+const TOOLS = [
+  { slug: 'canopy', kicker: 'AGENT ORCHESTRATION', name: 'Canopy', lines: ['An open-source graph engine for AI coding', 'agents: specs in, gated and reviewed work out.'], wide: true },
+  { slug: 'facetmedia', kicker: 'CREATION TOOLS', name: 'facetMedia', lines: ['Voice, image, video and CAD', 'for agents, verified.'] },
+  { slug: 'letria', kicker: 'TYPESETTING', name: 'Letria', lines: ['LaTeX to PDF with', 'a single binary.'] },
+  { slug: 'gitkit', kicker: 'REPOSITORIES', name: 'gitkit', lines: ['Git hooks and rules', 'in one guided setup.'] },
+  { slug: 'ghscaff', kicker: 'REPOSITORIES', name: 'ghScaff', lines: ['GitHub repositories that', 'start with their rules on.'] },
+  { slug: 'demostage', kicker: 'DEMOS', name: 'DemoStage', lines: ['Terminal demos written', 'as a file, not a take.'] },
+  { slug: 'quorum', kicker: 'TEAMS', name: 'Quorum', lines: ['Planning poker, peer to', 'peer, with no accounts.'] },
+];
+
+/** Width and height of a lossy WebP with alpha (VP8X header). */
+function webpSize(buf) {
+  if (buf.toString('latin1', 12, 16) !== 'VP8X') throw new Error('expected a VP8X WebP');
+  return [buf.readUIntLE(24, 3) + 1, buf.readUIntLE(27, 3) + 1];
+}
+
+function board(W, H, label, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
+  <defs>${SLATE_PATTERN}</defs>
+  <rect width="${W}" height="${H}" rx="12" fill="${BG}"/>
+  <rect width="${W}" height="${H}" rx="12" fill="url(#slate)"/>
+  <rect x="6.5" y="6.5" width="${W - 13}" height="${H - 13}" rx="8" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1"/>
+  ${body}
+</svg>
+`;
+}
+
+function buildTool({ slug, kicker, name, lines, wide }) {
+  const W = wide ? 828 : 408;
+  const H = wide ? 236 : 148;
+  const box = wide ? 212 : 122;
+  const buf = readFileSync(join(HERE, 'assets', 'plates', `${slug}.webp`));
+  const [pw, ph] = webpSize(buf);
+  const k = Math.min(box / pw, box / ph);
+  const cx = wide ? 150 : 82;
+  const plate = `<image href="data:image/webp;base64,${buf.toString('base64')}" x="${(cx - (pw * k) / 2).toFixed(1)}" y="${((H - ph * k) / 2).toFixed(1)}" width="${(pw * k).toFixed(1)}" height="${(ph * k).toFixed(1)}"/>`;
+  const x = wide ? 300 : 164;
+  const s = wide ? { kick: 13, name: 50, line: 21, y0: 74, y1: 126, y2: 164, step: 28 } : { kick: 10.5, name: 29, line: 17, y0: 40, y1: 73, y2: 99, step: 22 };
+  return board(W, H, `${name}: ${lines.join(' ')}`, [
+    plate,
+    text(mono, kicker, x, s.y0, s.kick, ACCENT, { track: 0.16 }),
+    text(serif, name, x, s.y1, s.name, INK),
+    ...lines.map((l, i) => text(serif, l, x, s.y2 + i * s.step, s.line, INK_DIM)),
+  ].join('\n  '));
+}
+
+// ── Stack card ──────────────────────────────────────────────────────────────
+// Marks from Simple Icons 13.21 (CC0), kept in the repository: a README image
+// served from someone else's CDN breaks when they drop a file.
+function buildStack() {
+  const icons = JSON.parse(readFileSync(join(HERE, 'assets', 'stack-icons.json'), 'utf8'));
+  const W = 828;
+  const cols = 6;
+  const cw = (W - 48) / cols;
+  const rowH = 112;
+  const H = 32 + rowH * Math.ceil(icons.length / cols);
+  const size = 42;
+  const cells = icons.map(({ name, path }, i) => {
+    const cx = 24 + cw * (i % cols) + cw / 2;
+    const y = 30 + rowH * Math.floor(i / cols);
+    return `<path transform="translate(${(cx - size / 2).toFixed(1)} ${y}) scale(${size / 24})" d="${path}" fill="${INK}"/>
+  ${text(mono, name, cx, y + size + 27, 15, INK_DIM, { track: 0.03, anchor: 'middle' })}`;
+  });
+  return board(W, H, `Tools and tech: ${icons.map((i) => i.name).join(', ')}`, cells.join('\n  '));
+}
+
 // ── CLI ─────────────────────────────────────────────────────────────────────
 const [mode, outDir] = process.argv.slice(2);
 if (mode === 'header') {
@@ -383,7 +455,15 @@ if (mode === 'header') {
   const svg = buildHistory(await fetchStats());
   writeFileSync(join(out, 'github-history.svg'), svg);
   console.log(`✓ ${join(out, 'github-history.svg')}`);
+} else if (mode === 'tools') {
+  const out = join(HERE, '..', 'assets', 'tools');
+  mkdirSync(out, { recursive: true });
+  for (const tool of TOOLS) writeFileSync(join(out, `${tool.slug}.svg`), buildTool(tool));
+  console.log(`✓ assets/tools (${TOOLS.length})`);
+} else if (mode === 'stack') {
+  writeFileSync(join(HERE, '..', 'assets', 'stack.svg'), buildStack());
+  console.log('✓ assets/stack.svg');
 } else {
-  console.error('usage: node build-profile.mjs header | history <outdir>');
+  console.error('usage: node build-profile.mjs header | history <outdir> | tools | stack');
   process.exit(2);
 }
