@@ -91,16 +91,6 @@ I care about the technical result and the human outcome with equal intensity.
 
 ---
 
-## 💬 Ask Me About
-
-- Rust CLI architecture
-- AI/ML workflows in production
-- Fintech reliability and backend scalability
-- Software design tradeoffs
-- Philosophy of technology
-
----
-
 ## 🌟 Principles
 
 - **Ship > Perfect**
