@@ -7,6 +7,8 @@
   "scripts": {
     "header": "node build-profile.mjs header",
     "history": "node build-profile.mjs history ../out",
+    "tools": "node build-profile.mjs tools",
+    "stack": "node build-profile.mjs stack",
     "linkedin": "node build-linkedin.mjs"
   },
   "dependencies": {
