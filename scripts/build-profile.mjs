@@ -378,6 +378,7 @@ function buildHistory(data) {
 // GitHub lays two per row on a desktop and one per row on a phone.
 const TOOLS = [
   { slug: 'canopy', kicker: 'AGENT ORCHESTRATION', name: 'Canopy', lines: ['An open-source graph engine for AI coding', 'agents: specs in, gated and reviewed work out.'], wide: true },
+  { slug: 'basamento', kicker: 'DECLARATIVE RAG', name: 'Basamento', lines: ['The whole pipeline in one file and one binary,', 'measured with your own questions.'], wide: true },
   { slug: 'facetmedia', kicker: 'CREATION TOOLS', name: 'facetMedia', lines: ['Voice, image, video and CAD', 'for agents, verified.'] },
   { slug: 'letria', kicker: 'TYPESETTING', name: 'Letria', lines: ['LaTeX to PDF with', 'a single binary.'] },
   { slug: 'gitkit', kicker: 'REPOSITORIES', name: 'gitkit', lines: ['Git hooks and rules', 'in one guided setup.'] },

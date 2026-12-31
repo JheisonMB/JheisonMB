@@ -43,6 +43,9 @@ The open-source tools I build at [UniverLab](https://univerlab.org). Each machin
   <a href="https://univerlab.org/canopy/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/canopy.svg" width="828" alt="Canopy: an open-source graph engine for AI coding agents"/></a>
 </p>
 <p align="center">
+  <a href="https://univerlab.org/basamento/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/basamento.svg" width="828" alt="Basamento: a declarative RAG engine measured with your own questions"/></a>
+</p>
+<p align="center">
   <a href="https://univerlab.org/facetmedia/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/facetmedia.svg" width="408" alt="facetMedia: voice, image, video and CAD for agents"/></a>
   <a href="https://univerlab.org/letria/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/letria.svg" width="408" alt="Letria: LaTeX to PDF with a single binary"/></a>
   <a href="https://univerlab.org/gitkit/"><img src="https://raw.githubusercontent.com/JheisonMB/JheisonMB/main/assets/tools/gitkit.svg" width="408" alt="gitkit: git hooks and rules in one guided setup"/></a>
